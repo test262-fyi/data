@@ -101,12 +101,17 @@ if (cluster.isPrimary) {
 } else {
   const _run = (await import(`../engines/${engine}/run.js`)).default;
   const run = ({ file, contents, flags, negative }) => {
-    // use tmp file in same dir as test for module resolution
-    const tmpFile = `test262/test/${file}.${engine}`;
-    fs.writeFileSync(tmpFile, contents);
+    // Run the test from its original path so that self-imports resolve to the same module
+    const path = `test262/test/${file}`;
+    const original = fs.readFileSync(path);
+    fs.writeFileSync(path, contents);
 
-    const result = _run(tmpFile, flags.module, experimental);
-    fs.unlinkSync(tmpFile);
+    let result;
+    try {
+      result = _run(path, flags.module, experimental);
+    } finally {
+      fs.writeFileSync(path, original);
+    }
 
     const combined = result.stdout + '\n' + result.stderr;
     const lowered = combined.toLowerCase();

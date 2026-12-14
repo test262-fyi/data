@@ -51,7 +51,7 @@ const run = engine => new Promise((res, rej) => {
   console.time(engine);
   child_process.exec(`node ${join(import.meta.dirname, '..', 'runner', 'index.js')} ${engine}`, {}, (err, stdout, stderr) => {
     console.timeEnd(engine);
-    $(`pkill -9 -f "\\\\.${engine}$" || true`); // clean up any still running engine processes
+    $(`pkill -9 -f "[t]est262/test" || true`); // clean up any still running engine processes
     if (err) console.error(err);
     res();
   });
