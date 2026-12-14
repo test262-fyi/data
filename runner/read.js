@@ -52,6 +52,8 @@ export default async (test262Path, preludes, runtime, hook) => {
     if (!flags.raw) {
       contents = (flags.onlyStrict ? '"use strict";\n' : '') +
         (flags.async ? preludes['doneprintHandle.js'] : '') +
+        // Module code doesn't create global bindings, but asyncTest checks for a global $DONE
+        (flags.async && flags.module ? '\nglobalThis.$DONE = $DONE;\n' : '') +
         (includes.reduce((acc, x) => acc + (preludes[x.trim()] ?? ''), '')) +
         alwaysPrelude + contents;
     }
