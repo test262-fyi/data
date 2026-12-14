@@ -230,6 +230,7 @@ const generate = async () => {
     "array-find-from-last": 14,
     "change-array-by-copy": 14,
     "hashbang": 14,
+    "Intl-enumeration": 14,
     "symbols-as-weakmap-keys": 14,
 
     // ES2022
@@ -246,7 +247,6 @@ const generate = async () => {
     "error-cause": 13,
     "Intl.DateTimeFormat-extend-timezonename": 13,
     "Intl.DisplayNames-v2": 13,
-    "Intl-enumeration": 13,
     "Intl.Segmenter": 13,
     "Object.hasOwn": 13,
     "regexp-match-indices": 13,
